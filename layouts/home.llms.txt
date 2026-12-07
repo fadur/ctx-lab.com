@@ -1,0 +1,15 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+Each link below is a plain Markdown version of a page on {{ .Site.BaseURL }}
+{{ with .Site.GetPage "/field-notes" }}
+## {{ .Title }}
+{{ range .RegularPages.ByDate.Reverse }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Params.description }}: {{ . }}{{ end }}
+{{- end }}
+{{ end }}
+## About
+{{ range slice "/services" "/contributors" }}{{ with $.Site.GetPage . }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}){{ with .Params.description }}: {{ . }}{{ end }}
+{{- end }}{{ end }}

@@ -1,7 +1,7 @@
 ---
 title: "Services"
 description: "Architecture review, platform build, production readiness and adoption for AI systems."
-outputs: ["HTML"]
+outputs: ["HTML", "markdown"]
 ---
 
 ## Architecture review

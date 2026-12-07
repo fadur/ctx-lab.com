@@ -22,10 +22,20 @@ disableKinds = ["taxonomy", "term"]
   description = "Notes on building, shipping, and operating AI systems."
   siteImage = "/og-image.png"
 
-# Sections get HTML only. Field notes adds RSS in its own front matter.
+# For LLMs and agents: /llms.txt indexes the site, and every article is also
+# published as plain Markdown next to its HTML (…/index.md).
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+# Sections get HTML only by default. Field notes adds RSS, and services and
+# contributors add Markdown, in their own front matter.
 [outputs]
-  home = ["HTML"]
+  home = ["HTML", "llms"]
   section = ["HTML"]
+  page = ["HTML", "markdown"]
 
 # static/ is also readable as assets, so templates can resize images and read
 # their dimensions while the original URLs keep working.

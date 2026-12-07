@@ -90,6 +90,8 @@ the display cut automatically. Page titles end with a full stop.
 - `layouts/_partials/og-image.html`: draws each article's title onto `assets/og/base.png` for
   its share image, unless the article sets its own `image`.
 - `tools/`: how the fonts and share images are produced. See `tools/README.md`.
+- `layouts/home.llms.txt` and the `*.markdown.md` templates: `/llms.txt` and a plain Markdown
+  copy of every article, the services page and the contributors page, for LLMs and agents.
 
 ## Rules that are easy to break
 
