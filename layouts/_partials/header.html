@@ -7,6 +7,14 @@
     <a href="/field-notes/"{{ if eq .Section "field-notes" }} aria-current="page"{{ end }}>field notes</a>
     <a href="/services/"{{ if eq .Section "services" }} aria-current="page"{{ end }}>services</a>
     <a href="/contributors/"{{ if eq .Section "contributors" }} aria-current="page"{{ end }}>contributors</a>
-    <button class="theme-switch" id="theme-switch" type="button" hidden></button>
+    <button class="theme-switch" id="theme-switch" type="button"></button>
+    <script>
+    /* Label the switch before the header is painted, so the links never shift. */
+    (function () {
+      var b = document.getElementById('theme-switch');
+      var dark = (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+      b.textContent = dark ? 'light' : 'dark';
+    })();
+    </script>
   </nav>
 </header>

@@ -77,7 +77,8 @@
 
 /* ── base ── */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+/* scrollbar-gutter: short and long pages get the same width, so nothing shifts sideways between them */
+html { background: var(--paper); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -118,11 +119,15 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--ink); outline-o
   .js .site-hd.is-open .menu-toggle path:last-child { transform: translateY(-3px) rotate(-45deg); }
   .js .site-hd nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; margin-top: 18px; }
   .js .site-hd.is-open nav { display: flex; }
+  .js .site-hd nav .theme-switch { display: block; min-width: 0; }
   .js .site-hd nav a, .js .site-hd nav button { padding: 14px 0 13px; border-top: 1px solid var(--rule); font-size: 15px; text-align: left; }
   .js .site-hd nav > :last-child { padding-bottom: 2px; }
   .js .site-hd nav a:hover, .js .site-hd nav a[aria-current] { text-underline-offset: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu-toggle path { transition: none !important; } }
+/* The switch only exists with JavaScript. Its width is fixed so 'dark' and 'light' take the same room. */
+.theme-switch { display: none; }
+.js .theme-switch { display: inline-block; min-width: 5ch; text-align: right; }
 .theme-switch { appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: var(--ink-3); cursor: pointer; }
 .theme-switch:hover { color: var(--ink); }
 .mark { white-space: nowrap; }

@@ -122,7 +122,6 @@
     btn.textContent = next;
     btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
   }
-  btn.hidden = false;
   label();
   btn.addEventListener('click', function () {
     var next = current() === 'dark' ? 'light' : 'dark';
