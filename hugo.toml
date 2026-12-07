@@ -1,27 +1,40 @@
 baseURL = "https://ctx-lab.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Context Lab"
 
 enableRobotsTXT = true
+# Use each file's last git commit as its modified date.
+enableGitInfo = true
+# No tag or category pages.
+disableKinds = ["taxonomy", "term"]
 
 [markup.goldmark.extensions]
   footnote = true
 
+[markup.goldmark.parser]
+  # A standalone image becomes a <figure>, not a <figure> inside a <p>.
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  noClasses = false
+
 [params]
   description = "Notes on building, shipping, and operating AI systems."
-  author = "Feisal Adur"
   siteImage = "/og-image.png"
 
-  [[params.authors]]
-    name = "Feisal Adur"
-  [[params.authors]]
-    name = "Søren Christensen"
-
-[taxonomies]
-  tag = "tags"
-
+# Sections get HTML only. Field notes adds RSS in its own front matter.
 [outputs]
   home = ["HTML"]
-  section = ["HTML", "RSS"]
-  taxonomy = ["HTML"]
-  term = ["HTML"]
+  section = ["HTML"]
+
+# static/ is also readable as assets, so templates can resize images and read
+# their dimensions while the original URLs keep working.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static"
+  target = "assets"
+[[module.mounts]]
+  source = "static"
+  target = "static"

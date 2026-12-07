@@ -1,0 +1,21 @@
+# The people on /contributors/. Order here is the order on the page.
+# photo: a file in static/. It is cropped to a square from the top.
+- name: Feisal Adur
+  photo: feisal.jpg
+  bio: >-
+    Feisal builds and operates AI systems. He writes about the infrastructure around them:
+    identity, delegation, gateways, semantics, and the boundaries between agents and people.
+
+- name: Søren Christensen
+  photo: soren.jpg
+  bio: >-
+    Søren designs the technical foundations for AI in large organizations. His work spans
+    architecture, business processes, and the organizational changes required to put new
+    systems into practice.
+
+- name: Lasse Lund Sten Jensen
+  photo: lasse.jpg
+  bio: >-
+    Lasse builds AI and machine learning systems, and teaches the next generation of data
+    scientists the art of MLOps and automation as a guest lecturer at the IT University of
+    Copenhagen. Down to earth, tech-savvy, and usually first to try what is new.

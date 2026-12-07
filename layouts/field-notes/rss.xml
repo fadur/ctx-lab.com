@@ -5,7 +5,7 @@
     <link>{{ .Permalink }}</link>
     <description>{{ .Description | default .Site.Params.description | plainify }}</description>
     <generator>Hugo</generator>
-    <language>{{ .Site.LanguageCode }}</language>
+    <language>{{ .Site.Language.Locale }}</language>
     <atom:link href="{{ .Permalink }}index.xml" rel="self" type="application/rss+xml" />
     {{- range .Pages.ByDate.Reverse }}
     <item>

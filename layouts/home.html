@@ -1,0 +1,78 @@
+{{ define "main" }}
+<div class="page hero">
+  <h1>
+    Grounded engineering<br />
+    <span aria-hidden="true">for <em><span class="ctx-word-edit"><span id="ctx-edit-word" class="ctx-word">AI</span><span id="ctx-edit-caret" class="ctx-caret"></span></span> systems.</em></span>
+    <span class="visually-hidden">for information systems.</span>
+  </h1>
+  <p>Notes on building, shipping, and operating.</p>
+  <a class="mail" href="mailto:hello@ctx-lab.com">hello@ctx&#8209;lab.com</a>
+</div>
+
+<script>
+/* Headline: "AI" is wiped out, "complex" is written and wiped out, "information" is written and stays.
+   Each word is revealed by a moving edge with the caret riding it, so the line glides instead of jumping per letter. */
+(function () {
+  const word = document.getElementById('ctx-edit-word');
+  const caret = document.getElementById('ctx-edit-caret');
+  if (!word || !caret) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !word.animate) {
+    word.textContent = 'information';
+    word.classList.add('is-information');
+    caret.classList.add('is-done');
+    return;
+  }
+
+  const h1 = word.closest('h1');
+  const wait = function (ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); };
+  const natural = function () { word.style.width = ''; return word.getBoundingClientRect().width; };
+
+  async function slide(from, to, ms, easing) {
+    word.classList.add('is-wiping');
+    caret.classList.add('is-moving');
+    word.style.width = from + 'px';
+    await word.animate({ width: [from + 'px', to + 'px'] }, { duration: ms, easing: easing }).finished;
+    word.style.width = to + 'px';
+    caret.classList.remove('is-moving');
+  }
+  const wipeOut = function () { return slide(natural(), 0, 320, 'cubic-bezier(0.5, 0, 0.75, 0.4)'); };
+  async function write(text, cls) {
+    word.textContent = text;
+    if (cls) word.classList.add(cls);
+    const full = natural();
+    await slide(0, full, 150 + text.length * 62, 'cubic-bezier(0.25, 0.3, 0.3, 1)');
+    word.style.width = '';
+    word.classList.remove('is-wiping');
+  }
+
+  async function run() {
+    if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, wait(1200)]);
+
+    /* hold the headline's final height so nothing below it moves while the word changes */
+    const start = word.textContent;
+    word.textContent = 'information';
+    if (h1) h1.style.minHeight = h1.offsetHeight + 'px';
+    word.textContent = start;
+
+    await wait(1500);
+    await wipeOut();
+    await wait(220);
+
+    await write('complex', 'is-complex');
+    await wait(1700);
+    await wipeOut();
+    word.classList.remove('is-complex');
+    await wait(220);
+
+    caret.classList.add('is-information');
+    await write('information', 'is-information');
+    if (h1) h1.style.minHeight = '';
+    await wait(1100);
+    caret.classList.add('is-done');
+  }
+
+  run();
+})();
+</script>
+{{ end }}

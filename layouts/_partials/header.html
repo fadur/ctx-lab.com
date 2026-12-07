@@ -1,0 +1,9 @@
+<header class="site-hd">
+  <a class="mark" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ partial "mark.html" . }}Context Lab</a>
+  <nav aria-label="Site">
+    <a href="/services/"{{ if eq .Section "services" }} aria-current="page"{{ end }}>services</a>
+    <a href="/contributors/"{{ if eq .Section "contributors" }} aria-current="page"{{ end }}>contributors</a>
+    <a href="/field-notes/"{{ if eq .Section "field-notes" }} aria-current="page"{{ end }}>field notes{{ if .IsHome }} →{{ end }}</a>
+    <button class="theme-switch" id="theme-switch" type="button" hidden></button>
+  </nav>
+</header>

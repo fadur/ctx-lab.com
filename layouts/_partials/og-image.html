@@ -1,0 +1,16 @@
+{{/* Returns the absolute URL of the page's share image.
+     An article without its own `image` gets a card with its title drawn on it. */}}
+{{ $url := .Site.Params.siteImage | absURL }}
+{{ with .Params.image }}
+  {{ $url = . | absURL }}
+{{ else }}
+  {{ if and .IsPage (eq .Section "field-notes") }}
+    {{ $base := resources.Get "og/base.png" }}
+    {{ $font := resources.Get "og/newsreader-display-500.ttf" }}
+    {{ if and $base $font }}
+      {{ $card := $base.Filter (images.Text .Title (dict "color" "#0c0c0c" "size" 76 "linespacing" 22 "x" 84 "y" 172 "font" $font)) }}
+      {{ $url = $card.Permalink }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $url }}
