@@ -26,6 +26,9 @@
 {{/* ── RSS autodiscovery ── */}}
 <link rel="alternate" type="application/rss+xml" title="Field Notes RSS" href="{{ "/field-notes/index.xml" | absURL }}" />
 
+{{/* ── llms.txt: an index of the site for LLMs and agents ── */}}
+<link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | absURL }}" />
+
 {{/* ── Markdown version, where the page has one ── */}}
 {{ with .OutputFormats.Get "markdown" }}<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" />{{ end }}
 
