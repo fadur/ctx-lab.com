@@ -11,6 +11,7 @@
 <script>
 (function () {
   try {
+    document.documentElement.classList.add('js');
     var t = localStorage.getItem('ctx_theme');
     if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
@@ -89,6 +90,25 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+
+<script>
+/* Phone menu: the links fold behind a toggle. Without JavaScript they stay visible. */
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  var header = toggle && toggle.closest('.site-hd');
+  if (!header) return;
+  function set(open) {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  }
+  toggle.addEventListener('click', function () { set(!header.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+  });
+  window.matchMedia('(min-width: 641px)').addEventListener('change', function () { set(false); });
+})();
+</script>
 
 <script>
 (function () {

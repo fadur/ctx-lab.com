@@ -77,7 +77,8 @@ the display cut automatically. Page titles end with a full stop.
 - **Contributors**: three across on wide screens, two on smaller ones, every second person
   offset. People come from `data/contributors.yaml`.
 - **Header**: mark left, section links right, current section underlined, then the theme
-  switch in `--ink-3`.
+  switch in `--ink-3`. At 640px and below the links fold behind a two-line menu toggle and
+  open as a stacked list under the header.
 - **Footer**: GitHub link left, copyright right.
 
 ## Where things live

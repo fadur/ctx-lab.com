@@ -1,9 +1,12 @@
 <header class="site-hd">
   <a class="mark" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>{{ partial "mark.html" . }}Context Lab</a>
-  <nav aria-label="Site">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16" /><path d="M2 13h16" /></svg>
+  </button>
+  <nav id="site-nav" aria-label="Site">
+    <a href="/field-notes/"{{ if eq .Section "field-notes" }} aria-current="page"{{ end }}>field notes</a>
     <a href="/services/"{{ if eq .Section "services" }} aria-current="page"{{ end }}>services</a>
     <a href="/contributors/"{{ if eq .Section "contributors" }} aria-current="page"{{ end }}>contributors</a>
-    <a href="/field-notes/"{{ if eq .Section "field-notes" }} aria-current="page"{{ end }}>field notes{{ if .IsHome }} →{{ end }}</a>
     <button class="theme-switch" id="theme-switch" type="button" hidden></button>
   </nav>
 </header>
