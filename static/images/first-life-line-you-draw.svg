@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" font-family="ui-monospace, 'JetBrains Mono', monospace">
+  <rect width="900" height="260" fill="#ffffff"/>
+  <rect x="30" y="40" width="340" height="190" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="50" y="72" font-size="15" font-weight="700" fill="#18181b">AI prepares</text>
+  <text x="50" y="100" font-size="12" fill="#3f3f46">· reads the history</text>
+  <text x="50" y="124" font-size="12" fill="#3f3f46">· finds what was promised</text>
+  <text x="50" y="148" font-size="12" fill="#3f3f46">· notices what has changed</text>
+  <text x="50" y="172" font-size="12" fill="#3f3f46">· prepares the person who calls</text>
+
+  <rect x="530" y="40" width="340" height="190" rx="6" fill="#fafaf9" stroke="#39704d" stroke-width="2"/>
+  <text x="550" y="72" font-size="15" font-weight="700" fill="#39704d">A person calls</text>
+  <text x="550" y="100" font-size="12" fill="#3f3f46">· makes the call</text>
+  <text x="550" y="124" font-size="12" fill="#3f3f46">· decides when to push, when to wait</text>
+  <text x="550" y="148" font-size="12" fill="#3f3f46">· keeps the promise, or breaks it</text>
+  <text x="550" y="172" font-size="12" fill="#3f3f46">· owns the relation afterwards</text>
+
+  <line x1="450" y1="22" x2="450" y2="244" stroke="#a93424" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="450" y="16" text-anchor="middle" font-size="11" fill="#a93424">the line you draw</text>
+</svg>
