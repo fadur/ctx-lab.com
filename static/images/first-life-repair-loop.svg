@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, 'JetBrains Mono', monospace">
+  <rect width="900" height="300" fill="#ffffff"/>
+  <!-- four steps -->
+  <rect x="30" y="40" width="180" height="90" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="120" y="78" text-anchor="middle" font-size="12" fill="#18181b">Do the work next to</text>
+  <text x="120" y="96" text-anchor="middle" font-size="12" fill="#18181b">someone who knows it</text>
+
+  <rect x="240" y="40" width="180" height="90" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="330" y="78" text-anchor="middle" font-size="12" fill="#18181b">Learn what cannot be</text>
+  <text x="330" y="96" text-anchor="middle" font-size="12" fill="#18181b">written down</text>
+
+  <rect x="450" y="40" width="180" height="90" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+  <text x="540" y="78" text-anchor="middle" font-size="12" fill="#18181b">Notice when something</text>
+  <text x="540" y="96" text-anchor="middle" font-size="12" fill="#18181b">is going soft</text>
+
+  <rect x="660" y="40" width="180" height="90" rx="6" fill="#fafaf9" stroke="#39704d" stroke-width="2"/>
+  <text x="750" y="78" text-anchor="middle" font-size="12" fill="#39704d">Fix it, and keep</text>
+  <text x="750" y="96" text-anchor="middle" font-size="12" fill="#39704d">practising the fix</text>
+
+  <!-- forward arrows -->
+  <g stroke="#a1a1aa" stroke-width="1.5" fill="#a1a1aa">
+    <line x1="422" y1="85" x2="446" y2="85"/><polygon points="450,85 441,81 441,89"/>
+    <line x1="632" y1="85" x2="656" y2="85"/><polygon points="660,85 651,81 651,89"/>
+  </g>
+  <!-- broken link between step 1 and 2 -->
+  <line x1="212" y1="85" x2="236" y2="85" stroke="#a93424" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="224" y="30" text-anchor="middle" font-size="10" fill="#a93424">agent takes</text>
+  <text x="224" y="16" text-anchor="middle" font-size="10" fill="#a93424">the task</text>
+
+  <!-- return loop -->
+  <path d="M750 130 L750 200 L120 200 L120 136" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+  <polygon points="120,136 116,144 124,144" fill="#a1a1aa"/>
+  <text x="435" y="222" text-anchor="middle" font-size="11" fill="#71717a">the loop closes only while people do the work</text>
+  <text x="435" y="252" text-anchor="middle" font-size="11" fill="#a93424">if the agent does it alone, no one learns the rule, and no one repairs it</text>
+</svg>
